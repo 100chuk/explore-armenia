@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Explore Armenia</title>
+<script>const WIN={open:window.open,close:window.close}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2a10 10 0 0 0-10 10c0 7 10 18 10 18s10-11 10-18A10 10 0 0 0 16 2z' fill='%230b6e69'/%3E%3Ccircle cx='16' cy='12' r='4' fill='%23fff'/%3E%3C/svg%3E">
 <meta name="description" content="Explore Armenia: interactive photo map for a winter trip through eight regions: Lori, Tavush, Shirak, Kotayk, Near Yerevan, Gegharkunik, Vayots Dzor and Syunik. Shows sights with photos and Google Maps ratings, and HikeArmenia trails with start, line and finish flag in matching colours. Filter by source, rating, winter access or day; tick visited places; switch to a list; light and dark theme. A trip planning map and sightseeing guide.">
 <meta name="darkreader-lock">
@@ -532,7 +533,7 @@ $('#rows').onclick=ev=>{
   open(p,innerWidth>880?t:$('#vl'));if(innerWidth<=480)map.panBy([0,Math.min(150,map.getSize().y*.25)],{animate:false});
 };
 // Account: optional sign-in that keeps visited marks in Firestore (marks/{uid}: {visited:{placeId:1|0}, updated}). Without it nothing below loads.
-let changed;{
+let changed;Object.assign(window,WIN);{
 const FB={apiKey:"AIzaSyD4YEk4YEb14zH6aCvFPV4qLQ39SdEGFx8",authDomain:"explore-armenia.firebaseapp.com",projectId:"explore-armenia",storageBucket:"explore-armenia.firebasestorage.app",messagingSenderId:"274219349250",appId:"1:274219349250:web:22dafe737d8e9cf79a3e1b"},CDN='https://www.gstatic.com/firebasejs/13.5.1/firebase-';
 const AKEY='armenia-account',read=()=>{try{return JSON.parse(localStorage.getItem(AKEY))}catch{return null}};
 let acc=read(),user=null,A,D,auth,db,lib,snap={...mark},note='',late; // acc: {uid, pend: changes not yet in the account}

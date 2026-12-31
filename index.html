@@ -568,13 +568,13 @@ function sync(){return queue(async()=>{
   }
   wear({...DEF,...got,...acc.pend});keep();await send();
 }).then(fine,fail)}
-const fine=()=>{note='';face()},fail=er=>{console.warn(er);note=er?.code=='permission-denied'?'The account storage refused the request.':'Not saved to your account yet. Your marks are kept in this browser and will be sent when the connection works.';face()};
+let seen=0;const fine=()=>{note='';seen=Date.now();face()},fail=er=>{console.warn(er);const was=note;note=er?.code=='permission-denied'?'Not saved: the account storage refused the request (permission-denied). Your marks are kept in this browser.':'Not saved to your account yet. Your marks are kept in this browser and will be sent when the connection works.';face();if(note!=was)say(note)};
 addEventListener('online',()=>user&&sync());
 document.addEventListener('visibilitychange',()=>{if(!user)return;if(document.hidden){clearTimeout(late);queue(send).then(fine,fail)}else sync()});
 function face(){
   const on=!!user;$('#who').textContent=on?'Account':'Sign in';$('#who').classList.toggle('warn',!!note);$('#in').hidden=on;$('#out').hidden=!on;
   $('#ah').textContent=on?'Your account':'Sign in';
-  $('#at').textContent=on?`Signed in as ${user.displayName||user.email||'you'}. Visited marks are saved in your account and appear on every device where you sign in.`:'Keep your visited places on all your devices. The map works without an account too.';
+  $('#at').textContent=on?`Signed in as ${user.displayName||user.email||'you'}. Visited marks are saved in your account and appear on every device where you sign in.${seen?` Last synced at ${new Date(seen).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}: ${P.filter(p=>mark[p.id]).length} places marked as visited.`:''}`:'Keep your visited places on all your devices. The map works without an account too.';
   $('#am').textContent=note;
 }
 const box=$('#acc'),busy=b=>box.querySelectorAll('[data-by],#so').forEach(x=>x.disabled=b);

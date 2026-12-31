@@ -25,15 +25,15 @@ h1{font:700 28px/1.05 Alegreya,Georgia,serif;margin:0}
 #reg{min-height:44px;font:inherit;font-weight:700;padding:0 8px 0 12px;border-radius:8px;border:0;background:#fff;color:var(--ink)}
 #bar{display:flex;gap:8px;align-items:center}
 #bar select{flex:none;field-sizing:content;max-width:190px;min-height:44px;font:inherit;padding:0 8px 0 12px;border-radius:22px;border:1px solid #8b837b;background:var(--dark);color:#fff}#bar select.set{background:#fff;color:var(--ink);font-weight:700}
-#chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:3px;margin:-3px;flex:0 1 auto}
-#chips button{flex:none;min-height:44px;padding:0 10px;border-radius:22px;border:1px solid #8b837b;background:none}
-#chips button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff;font-weight:700}
-#view{display:none;margin-left:auto;border:1px solid #8b837b;border-radius:8px;overflow:hidden}
+#view{display:flex;margin-left:auto;border:1px solid #8b837b;border-radius:8px;overflow:hidden}
 #view button{min-height:44px;padding:0 16px;border:0;background:none}
 #view button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:700}
 #key{display:flex;gap:2px 16px;flex-wrap:wrap;padding:5px 16px;font-size:15px;border-bottom:1px solid var(--line)}
 #key i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);margin-right:6px}
-@media(max-width:880px){#view{display:flex}#bar{order:3;flex-basis:100%;overflow-x:auto;scrollbar-width:none;padding:3px;margin:-3px}#chips{overflow:visible;flex:none}}
+#view button{white-space:nowrap}#view button[aria-pressed=true]{display:none}
+@media(max-width:1439px){#bar{order:3;flex-basis:100%;flex-wrap:wrap}}
+@media(min-width:601px) and (max-width:880px) and (min-height:501px){#bar{gap:6px}#bar select{padding:0 0 0 10px;min-height:42px;font-size:16px}}
+@media(min-width:881px){header{padding:8px 16px}#reg,#bar select,#view button{min-height:40px}#bar select{padding:0 4px 0 12px}}
 #fb,#fx{display:none}
 /* phones: one slim row; filters and the colour key open over the map */
 @media(max-width:600px),(max-height:500px){
@@ -41,21 +41,19 @@ header{position:relative;z-index:1100;padding:3px 8px 3px 12px;gap:8px;flex-wrap
 h1{font-size:17px;line-height:1}h1 span{display:block}#reg{min-height:40px;padding:0 4px 0 8px}
 #fb{display:block;margin-left:auto;min-height:44px;padding:0 6px;border:0;background:none;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
 #fb.set{font-weight:700}
-#view{display:flex;margin:0}#view button{min-height:42px;padding:0 14px}#view button[aria-pressed=true]{display:none}
+#view{margin:0}#view button{min-height:42px;padding:0 11px}
 #bar{display:none;position:absolute;left:0;right:0;top:100%;margin:0;padding:12px;gap:10px 8px;flex-wrap:wrap;background:#fff;color:var(--ink);box-shadow:0 8px 20px #0006;max-height:calc(100vh - 60px);overflow:auto}
 body.f #bar{display:flex}
 #bar select{flex:1 1 140px;max-width:none;background:#fff;color:var(--ink);border-color:#a39c94}#bar select.set{background:var(--dark);color:#fff}
-#chips{flex:1 1 100%;flex-wrap:wrap}#chips button{padding:0 13px;border-color:#a39c94}#chips button[aria-pressed=true]{background:var(--dark);color:#fff;border-color:var(--dark)}
 #bar #key{flex:1 1 100%;border:0;padding:0;font-size:14px;gap:2px 14px;order:1}
 #fx{display:block;order:2;flex:1 1 100%;min-height:46px;border:0;border-radius:8px;background:#0b6e69;color:#fff;font-weight:700}
 }
-@media(min-width:881px) and (max-height:500px){#view{display:none}}
 </style>
-<header><h1>Explore <span>Armenia</span></h1><select id="reg" aria-label="Region"><option value="geghar">Gegharkunik</option><option value="kotayk">Kotayk</option><option value="lori">Lori</option><option value="yerevan">Near Yerevan</option><option value="shirak">Shirak</option><option value="syunik">Syunik</option><option value="tavush">Tavush</option><option value="vayots">Vayots Dzor</option></select><button id="fb" aria-expanded="false" aria-controls="bar">Filters</button><div id="bar"><select id="src" aria-label="Source"><option value="g" selected>Google maps only</option><option value="">Google maps + Hike Armenia</option><option value="h">Hike Armenia only</option></select><select id="rate" aria-label="Minimum Google Maps rating"><option value="0">★ Rating</option><option value="4.5">★ 4.5+</option><option value="4.7">★ 4.7+</option><option value="4.8">★ 4.8+</option><option value="4.9">★ 4.9+</option></select><select id="fame" aria-label="Famous or obscure"><option value="">Famous or obscure</option><option value="1">Famous places</option><option value="0">Obscure places</option></select><select id="winter" aria-label="Winter access"><option value="">Winter access</option><option value="go">Winter: good access</option><option value="go check">Winter: good or maybe</option><option value="skip">Winter: skip</option></select><div id="chips" role="group" aria-label="Show places"></div><button id="fx">Show 22 places</button></div>
-<div id="view" role="group" aria-label="View"><button id="vm" aria-pressed="true">Map</button><button id="vl" aria-pressed="false">List</button></div></header>
-<div id="key"><span class="go"><i></i>Good in winter</span><span class="check"><i></i>Depends on snow</span><span class="skip"><i></i>Skip in winter</span><span class="done"><i></i>Visited</span><span><i id="blue"></i><span id="road">M6 road</span></span><span id="hk"><svg width="58" height="20" viewBox="-9 -18 58 20" aria-hidden="true"><path d="M7-8h8" stroke="#c2185b" stroke-width="3"/><path d="M17-8h7" stroke="#0277bd" stroke-width="3"/><path d="M26-8h8" stroke="#1f7a33" stroke-width="3"/><path d="M0-15l7 7-7 7-7-7z" fill="#c2185b" stroke="#fff"/><path d="M34 0V-16H46V-8H34" fill="#fff" stroke="#1d1f21" stroke-width="1.5"/><path d="M35-15h4v3h-4zM42-15h3v3h-3zM39-12h3v3h-3z" fill="#1d1f21"/></svg>HikeArmenia trail, same colour as its photo. Dot: winter access</span><div id="act"><button id="who">Sign in</button><button id="reset">Reset visited</button><a id="say" href="https://t.me/I00chuk" target="_blank" rel="noopener">Feedback</a></div></div>
+<header><h1>Explore <span>Armenia</span></h1><select id="reg" aria-label="Region"><option value="geghar">Gegharkunik</option><option value="kotayk">Kotayk</option><option value="lori">Lori</option><option value="yerevan">Near Yerevan</option><option value="shirak">Shirak</option><option value="syunik">Syunik</option><option value="tavush">Tavush</option><option value="vayots">Vayots Dzor</option></select><button id="fb" aria-expanded="false" aria-controls="bar">Filters</button><div id="bar"><select id="src" aria-label="Source"><option value="g" selected>Google maps only</option><option value="">Google maps + Hike Armenia</option><option value="h">Hike Armenia only</option></select><select id="rate" aria-label="Minimum Google Maps rating"><option value="0">★ Rating</option><option value="4.5">★ 4.5+</option><option value="4.7">★ 4.7+</option><option value="4.8">★ 4.8+</option><option value="4.9">★ 4.9+</option></select><select id="fame" aria-label="Famous or obscure"><option value="">Famous or obscure</option><option value="1">Famous places</option><option value="0">Obscure places</option></select><select id="winter" aria-label="Winter access"><option value="">Winter access</option><option value="go">Winter: good access</option><option value="go check">Winter: good or maybe</option><option value="skip">Winter: skip</option></select><select id="seen" aria-label="Visited or not"><option value="">Visited or not</option><option value="0">Not visited yet</option><option value="1">Visited</option></select><select id="day" aria-label="Day plan"></select><button id="fx">Show 22 places</button></div>
+<div id="view" role="group" aria-label="View"><button id="vm" aria-pressed="true">Map</button><button id="vl" aria-pressed="false">List</button></div><button id="who"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="6.5" r="3.7"/><path d="M2.5 18c.6-4 3.700-5.600 7.500-5.600s6.900 1.600 7.500 5.600"/></svg><span id="wt">Sign in</span></button></header>
+<div id="key"><span class="go"><i></i>Good in winter</span><span class="check"><i></i>Depends on snow</span><span class="skip"><i></i>Skip in winter</span><span class="done"><i></i>Visited</span><span><i id="blue"></i><span id="road">M6 road</span></span><span id="hk"><svg width="58" height="20" viewBox="-9 -18 58 20" aria-hidden="true"><path d="M7-8h8" stroke="#c2185b" stroke-width="3"/><path d="M17-8h7" stroke="#0277bd" stroke-width="3"/><path d="M26-8h8" stroke="#1f7a33" stroke-width="3"/><path d="M0-15l7 7-7 7-7-7z" fill="#c2185b" stroke="#fff"/><path d="M34 0V-16H46V-8H34" fill="#fff" stroke="#1d1f21" stroke-width="1.5"/><path d="M35-15h4v3h-4zM42-15h3v3h-3zM39-12h3v3h-3z" fill="#1d1f21"/></svg>HikeArmenia trail, same colour as its photo. Dot: winter access</span><div id="act"><button id="reset">Reset visited</button><a id="say" href="https://t.me/I00chuk" target="_blank" rel="noopener">Feedback</a></div></div>
 <style>
-main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 340px}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr)}
 #wrap{position:relative;min-height:0}
 #map{position:absolute;inset:0;background:#f4f1eb;font:inherit}
 .leaflet-container a{color:#1c5ca8}.leaflet-control-attribution{font-size:12px}
@@ -90,8 +88,9 @@ small{display:block;font-size:13px;color:var(--mut);margin-top:9px;overflow-wrap
 .tick[aria-pressed=true]::before{background:#6d6862;border-color:#6d6862;color:#fff}
 #none{padding:16px;margin:0}
 footer{padding:14px 16px 20px;font-size:14px;color:var(--mut)}footer p{margin:0 0 8px}
-@media(max-width:880px){main{grid-template-columns:minmax(0,1fr)}#list{display:none;border:0}
-body.l #wrap{display:none}body.l #list{display:block}}
+#list{display:none}body.l #list{display:block}
+@media(min-width:881px){body.l main{grid-template-columns:minmax(0,1fr) 340px}}
+@media(max-width:880px){#list{border:0}body.l #wrap{display:none}}
 @media(max-width:480px){#info{left:0;bottom:0;width:100%;max-height:88%;border-radius:14px 14px 0 0}#info>img{aspect-ratio:5/2}}
 @media(max-height:500px){#info>img{display:none}#info>div{padding-right:60px}}
 </style>
@@ -100,12 +99,13 @@ body.l #wrap{display:none}body.l #list{display:block}}
 #key{align-items:center}
 #reset{margin-left:auto;min-height:32px;padding:0 12px;border:1px solid #a39c94;border-radius:16px;background:none;font-size:15px}#reset:disabled{opacity:.5;cursor:default}
 #say{display:flex;align-items:center;justify-content:center;min-height:32px;padding:0 12px;border:1px solid #a39c94;border-radius:16px;font-size:15px;text-decoration:none}
-#who{min-height:32px;padding:0 12px;border:1px solid #a39c94;border-radius:16px;background:none;font-size:15px}#who.warn::after{content:" !";color:#b3202c;font-weight:700}.dark #who.warn::after{color:#ff9299}
+#who{display:flex;align-items:center;gap:6px;margin-left:-8px;min-height:40px;padding:0 12px;border:1px solid #8b837b;border-radius:8px;background:none;white-space:nowrap}#who.in{background:#fff;color:#26231f}.dark #who.in{background:#f1ece4;color:#1d1f21}#who.warn #wt::after{content:" !";font-weight:700;color:#ff9299}#who.in.warn #wt::after{color:#b3202c}
 #acc{width:min(380px,calc(100vw - 32px));padding:20px;border:0;border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 8px 40px #0008}.dark #acc{background:#212326}#acc::backdrop{background:#0008}
 #acc h2{margin:0 44px 8px 0;font-size:22px}#acc p{margin:0 0 14px}#acc small{display:block;margin-top:4px;color:var(--mut);font-size:14px}#am:empty{display:none}#acc #am{margin:14px 0 0;font-weight:700}
 #in button,#so{display:block;width:100%;min-height:46px;margin:0 0 10px;border:1px solid #a39c94;border-radius:8px;background:none;font-size:16px;font-weight:700}#in button:disabled,#so:disabled{opacity:.5}#so{margin:0}
 #ax{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:none;font-size:26px}
-@media(max-width:600px),(max-height:500px){#act #who{flex:1 1 0;min-height:44px;border-radius:8px;font-size:16px}}
+@media(max-width:600px),(max-height:500px){#who{flex:none;flex-direction:column;justify-content:center;gap:0;margin:0;width:48px;min-height:44px;padding:0;border:0;font-size:12px;line-height:1.1}}
+@media(max-width:350px){h1{display:none}}
 #toast{position:absolute;z-index:1050;top:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);margin:0;padding:10px 16px;border-radius:8px;background:#26231f;color:#fff;box-shadow:0 2px 10px #0006}
 #here[aria-pressed=true] svg{color:#1c6dd0}.dark #here[aria-pressed=true] svg{color:#7fb0ff}
 #act{margin-left:auto;display:flex;gap:8px}
@@ -116,7 +116,7 @@ body.l #wrap{display:none}body.l #list{display:block}}
 .dark body,.dark #info{background:#212326}.dark #map{background:#2a2d31}
 .dark #key #blue{background:#7fb0ff}
 .dark header{border-bottom:1px solid var(--line)}
-.dark #reg,.dark #chips button[aria-pressed=true],.dark #view button[aria-pressed=true],.dark #bar select.set{background:#f1ece4;color:#1d1f21;border-color:#f1ece4}
+.dark #reg,.dark #view button[aria-pressed=true],.dark #bar select.set{background:#f1ece4;color:#1d1f21;border-color:#f1ece4}
 .dark .act>*{background:#303338;border-color:#5a5e65}.dark #mark{background:#f1ece4;color:#1d1f21;border-color:#f1ece4}.dark #mark[aria-pressed=true]{background:#3a3d42;color:var(--ink);border-color:#5a5e65}
 .dark #x{background:#303338;color:var(--ink)}.dark .row.on{background:#3a3421}
 .dark .leaflet-bar a{background:#303338;border-color:#4a4e55}.dark .leaflet-control-attribution{background:#212326e0;color:var(--mut)}.dark .leaflet-control-attribution a,.dark #info small a{color:#a9c8ff}
@@ -131,7 +131,7 @@ body.l #wrap{display:none}body.l #list{display:block}}
 .card.hike::after{content:"";position:absolute;inset:0;border:2px dashed #fff;border-radius:2px;pointer-events:none}
 #hk[hidden]{display:none!important}#hk{display:inline-flex;align-items:center;gap:6px}
 #bar select:disabled{opacity:.5}
-@media(max-width:600px),(max-height:500px){#bar #src,#bar #winter{flex:1 1 100%;max-width:none}}
+@media(max-width:600px),(max-height:500px){#bar #src{flex:1 1 100%;max-width:none}#bar #day{flex:1 1 100%;max-width:none}}
 </style>
 <dialog id="acc" aria-labelledby="ah"><button id="ax" aria-label="Close">×</button><h2 id="ah">Sign in</h2><p id="at"></p>
 <div id="in"><button data-by="github">Continue with GitHub</button><button data-by="google">Continue with Google</button><small>Sign-in runs on Google Firebase. It stores your name, email and visited marks. To have them deleted, write through Feedback.</small></div>
@@ -384,9 +384,9 @@ $('#reset').onclick=()=>{
 };
 // Famous: 200 or more Google reviews, plus well-known sights whose map pin has few.
 const KNOWN='y-sardarapat g-noratus kcaves t-olddilijan s-kumayri kobayr'.split(' '),famous=p=>p.rn>=200||KNOWN.includes(p.id);
-let fame='',min=0,win='',src=$('#src').value='g';
-function filter(){$('#hk').hidden=src=='g';$('#reset').textContent=undo?'Undo reset':'Reset visited';$('#reset').disabled=!undo&&!P.some(p=>p.reg==reg&&p.st=='done');show=P.filter(p=>p.reg==reg&&(!src||(src=='h')==!!p.km)&&F[cur][1](p)&&(!min||p.r>=min&&p.rn>=FEW)&&(!win||win.includes(p.base))&&(!fame||!p.km&&famous(p)==(fame=='1')));P.forEach(p=>$('#p-'+p.id).hidden=!show.includes(p));$('#none').hidden=show.length>0;
-  trails();const n=(cur>0)+(min>0)+(win>'')+(fame>'')+(src!='g'),c=show.length;$('#fb').textContent=n?`Filters (${n})`:'Filters';$('#fb').classList.toggle('set',n>0);$('#fx').textContent=c?`Show ${c} place${c>1?'s':''}`:'No places match'}
+let fame='',seen='',min=0,win='',src=$('#src').value='g';
+function filter(){$('#hk').hidden=src=='g';$('#reset').textContent=undo?'Undo reset':'Reset visited';$('#reset').disabled=!undo&&!P.some(p=>p.reg==reg&&p.st=='done');show=P.filter(p=>p.reg==reg&&(!src||(src=='h')==!!p.km)&&F[cur][1](p)&&(!seen||(p.st=='done')==(seen=='1'))&&(!min||p.r>=min&&p.rn>=FEW)&&(!win||win.includes(p.base))&&(!fame||!p.km&&famous(p)==(fame=='1')));P.forEach(p=>$('#p-'+p.id).hidden=!show.includes(p));$('#none').hidden=show.length>0;
+  trails();const n=(cur>0)+(seen>'')+(min>0)+(win>'')+(fame>'')+(src!='g'),c=show.length;$('#fb').textContent=n?`Filters (${n})`:'Filters';$('#fb').classList.toggle('set',n>0);$('#fx').textContent=c?`Show ${c} place${c>1?'s':''}`:'No places match'}
 // Place every photo near its point, clear of the main road, of every point and of the other photos.
 const lone=p=>p.km&&sel&&sel.km&&p!=sel; // while one trail is open, the other trails keep only a faint line
 // Photo places per zoom level, as offsets from the point. Moving the map keeps them; a new filter or region starts afresh.
@@ -500,20 +500,16 @@ let tm;map.on('resize',()=>{clearTimeout(tm);tm=setTimeout(()=>home?fit():lay(),
 let want;
 function region(r){
   want=r;if(!VEC[r]||!VEC[r].ok)return ground(r,()=>{VEC[r].ok=1;if(want==r)region(r)});
-  reg=r;undo=null;const g=REG[r];if(sel)close();cur=0;FAR=g.far;$('#reg').value=r;$('#road').textContent=g.road.length<3?g.road+' road':g.road;$('#care').hidden=!g.care;$('#care').innerHTML=g.care||'';
-  F=[['All',()=>1],...Object.entries(g.days).map(([k,n])=>[n,p=>p.day==k]),['Not visited',p=>p.st!='done'],['Visited',p=>p.st=='done']];
-  $('#chips').innerHTML=F.map((f,i)=>`<button id="f${i}" aria-pressed="${!i}">${f[0]}</button>`).join('');chips();
+  reg=r;undo=null;const g=REG[r];if(sel)close();cur=0;$('#day').classList.remove('set');FAR=g.far;$('#reg').value=r;$('#road').textContent=g.road.length<3?g.road+' road':g.road;$('#care').hidden=!g.care;$('#care').innerHTML=g.care||'';
+  F=[['All days',()=>1],...Object.entries(g.days).map(([k,n])=>[n,p=>p.day==k])];
+  $('#day').innerHTML=F.map((f,i)=>`<option value="${i}">${f[0]}</option>`).join('');
   for(const p of P)if(p.reg==r)p.el.firstChild.src=pic(p);
   lim=L.latLngBounds(g.lim);map.setMaxBounds(null);base(r);
   filter();fit();detail();map.setMaxBounds(lim.pad(.15));$('#list').scrollTop=0;
 }
 $('#reg').onchange=ev=>{try{localStorage.setItem(RKEY,ev.target.value)}catch{}region(ev.target.value)};
-const chips=()=>F.forEach((f,i)=>$('#f'+i).onclick=ev=>{
-  cur=i;if(sel)close();filter();F.forEach((_,j)=>$('#f'+j).setAttribute('aria-pressed',i==j));ev.target.focus();
-  ev.target.scrollIntoView({block:'nearest',inline:'center'});fit();
-});
-for(const id of['src','rate','fame','winter'])$('#'+id).onchange=ev=>{
-  src=$('#src').value;if(src=='h'&&id=='src'){$('#rate').value=0;$('#rate').classList.remove('set');$('#fame').value='';$('#fame').classList.remove('set')}$('#rate').disabled=$('#fame').disabled=src=='h';fame=$('#fame').value;min=+$('#rate').value;win=$('#winter').value; // winter goes by the place itself, so visited places count too
+for(const id of['src','rate','fame','winter','seen','day'])$('#'+id).onchange=ev=>{
+  src=$('#src').value;if(src=='h'&&id=='src'){$('#rate').value=0;$('#rate').classList.remove('set');$('#fame').value='';$('#fame').classList.remove('set')}$('#rate').disabled=$('#fame').disabled=src=='h';fame=$('#fame').value;seen=$('#seen').value;cur=+$('#day').value;min=+$('#rate').value;win=$('#winter').value; // winter goes by the place itself, so visited places count too
   ev.target.classList.toggle('set',ev.target.selectedIndex>0);if(sel)close();filter();fit();ev.target.focus();
 };
 const panel=o=>{document.body.classList.toggle('f',o);$('#fb').setAttribute('aria-expanded',o)};
@@ -524,12 +520,14 @@ addEventListener('keydown',ev=>{if(ev.key=='Escape')panel(false)});
 // the colour key sits under the header, or inside the filter panel on phones
 const small=matchMedia('(max-width:600px),(max-height:500px)'),seat=()=>{small.matches?$('#bar').append($('#key')):$('header').after($('#key'));if(!small.matches)panel(false)};
 small.onchange=seat;seat();
+// wide screens: the list opens beside the map; smaller ones: it takes the place of the map
+const wide=matchMedia('(min-width:881px)'),term=()=>{$('#vm').textContent=wide.matches?'Hide list':'Map';$('#vl').textContent=wide.matches?'Show list':'List'};wide.onchange=term;term();
 function view(l){document.body.classList.toggle('l',l);$('#vl').setAttribute('aria-pressed',l);$('#vm').setAttribute('aria-pressed',!l);if(!l)map.invalidateSize({animate:false})}
 $('#vm').onclick=()=>{view(false);$('#vl').focus()};$('#vl').onclick=()=>{view(true);$('#vm').focus()};
 $('#rows').onclick=ev=>{
   const t=ev.target.closest('button');if(!t)return;const p=P.find(q=>q.id==(t.dataset.v||t.dataset.o));
   if(t.dataset.v)return toggle(p);
-  view(false);home=false;if(p.km)return open(p,innerWidth>880?t:$('#vl'));map.setView([p.lat,p.lon],12.5,{animate:false});
+  if(!wide.matches)view(false);home=false;if(p.km)return open(p,innerWidth>880?t:$('#vl'));map.setView([p.lat,p.lon],12.5,{animate:false});
   // on a phone the details cover the lower half, so lift the place above them
   open(p,innerWidth>880?t:$('#vl'));if(innerWidth<=480)map.panBy([0,Math.min(150,map.getSize().y*.25)],{animate:false});
 };
@@ -573,7 +571,7 @@ let seen=0;const fine=()=>{note='';seen=Date.now();face()},fail=er=>{console.war
 addEventListener('online',()=>user&&sync());
 document.addEventListener('visibilitychange',()=>{if(!user)return;if(document.hidden){clearTimeout(late);queue(send).then(fine,fail)}else sync()});
 function face(){
-  const on=!!user;$('#who').textContent=on?'Account':'Sign in';$('#who').classList.toggle('warn',!!note);$('#in').hidden=on;$('#out').hidden=!on;
+  const on=!!user;$('#wt').textContent=on?'Account':'Sign in';$('#who').classList.toggle('in',on);$('#who').classList.toggle('warn',!!note);$('#in').hidden=on;$('#out').hidden=!on;
   $('#ah').textContent=on?'Your account':'Sign in';
   $('#at').textContent=on?`Signed in as ${user.displayName||user.email||'you'}. Visited marks are saved in your account and appear on every device where you sign in.${seen?` Last synced at ${new Date(seen).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}: ${P.filter(p=>mark[p.id]).length} places marked as visited.`:''}`:'Keep your visited places on all your devices. The map works without an account too.';
   $('#am').textContent=note;
